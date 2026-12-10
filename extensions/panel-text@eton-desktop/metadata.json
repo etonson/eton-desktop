@@ -1,0 +1,7 @@
+{
+  "uuid": "panel-text@eton-desktop",
+  "name": "Eton Panel Text",
+  "description": "Dark top-bar text on Blur my Shell's light glass panel. Stylesheet only.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "version": 1
+}

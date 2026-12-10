@@ -40,5 +40,11 @@ if metadata['uuid'] != expected['uuid'] or metadata['version'] != expected['vers
     raise SystemExit('Extension metadata does not match config/sources.json')
 PY
 gnome-extensions install --force "$TEMP_DIR/blur-my-shell.zip"
+
+echo 'Installing the panel text stylesheet extension...'
+LOCAL_EXTENSION="$DATA_DIR/gnome-shell/extensions/panel-text@eton-desktop"
+rm -rf -- "$LOCAL_EXTENSION"
+mkdir -p -- "$LOCAL_EXTENSION"
+cp -- "$PROJECT_DIR"/extensions/panel-text@eton-desktop/{metadata.json,extension.js,stylesheet.css} "$LOCAL_EXTENSION/"
 echo 'Applying the profile...'
 /usr/bin/python3 "$PROJECT_DIR/scripts/settings.py" apply

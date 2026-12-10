@@ -1,32 +1,31 @@
 {
-  "org.gnome.desktop.interface": {
-    "color-scheme": "'prefer-dark'",
-    "icon-theme": "'Tela-dark'"
-  },
   "org.gnome.shell.extensions.blur-my-shell.panel": {
     "blur": "true",
-    "style-panel": "2",
-    "force-light-text": "true"
+    "pipeline": "'pipeline_liquid_glass'",
+    "style-panel": "4",
+    "force-light-text": "false"
   },
   "org.gnome.shell.extensions.blur-my-shell.dash-to-dock": {
-    "blur": "false",
-    "style-dash-to-dock": "2"
+    "blur": "true",
+    "pipeline": "'pipeline_liquid_glass'",
+    "style-dash-to-dock": "3"
   },
   "org.gnome.shell.extensions.blur-my-shell.overview": {
     "blur": "true",
-    "style-components": "2"
+    "pipeline-auto-mode": "true",
+    "style-components": "4"
   },
   "org.gnome.shell.extensions.blur-my-shell.popup": {
     "blur": "true",
-    "style-popup": "2"
+    "pipeline": "'pipeline_liquid_glass'",
+    "style-popup": "3"
   },
   "org.gnome.shell.extensions.blur-my-shell.applications": {
     "blur": "true",
+    "pipeline-auto-mode": "true",
     "enable-all": "false",
     "whitelist": "['org.gnome.Ptyxis', 'org.gnome.Terminal', 'org.wezfurlong.wezterm', 'org.gnome.Nautilus', 'google-chrome', 'firefox_firefox']",
     "opacity": "190",
-    "dynamic-opacity": "true",
-    "sigma": "40",
-    "brightness": "0.75"
+    "dynamic-opacity": "true"
   }
 }

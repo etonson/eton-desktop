@@ -5,9 +5,9 @@
   },
   "blur_my_shell": {
     "uuid": "blur-my-shell@aunetx",
-    "version": 76,
+    "version": 78,
     "shell_versions": [46, 47, 48, 49, 50, 51],
-    "url": "https://extensions.gnome.org/download-extension/blur-my-shell@aunetx.shell-extension.zip?version_tag=76770",
-    "sha256": "0dfde0d3575b4c7e32647e94010fa37f15ac933f4fe61c46bfe200e772114d85"
+    "url": "https://extensions.gnome.org/download-extension/blur-my-shell@aunetx.shell-extension.zip?version_tag=78246",
+    "sha256": "065d53b27dff3bbdd867deeab0316c030da7702c8c313c2a734d0eb05cf4f4a7"
   }
 }

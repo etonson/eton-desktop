@@ -14,6 +14,8 @@ from gi.repository import Gio, GLib
 PROJECT = Path(__file__).resolve().parent.parent
 SOURCES = json.loads((PROJECT / 'config/sources.json').read_text())
 UUID = SOURCES['blur_my_shell']['uuid']
+# Stylesheet-only extension shipped in this repo (extensions/); installed by install.sh.
+LOCAL_UUID = 'panel-text@eton-desktop'
 DATA = Path(os.environ.get('XDG_DATA_HOME', str(Path.home() / '.local/share')))
 STATE = Path(os.environ.get('XDG_STATE_HOME', str(Path.home() / '.local/state'))) / 'eton-desktop'
 BACKUP = STATE / 'previous-settings.json'
@@ -100,12 +102,12 @@ def save_backup(values):
     temporary.replace(BACKUP)
 
 
-def set_membership(shell, key, present):
+def set_membership(shell, key, present, uuid=UUID):
     members = list(shell.get_strv(key))
-    if present and UUID not in members:
-        members.append(UUID)
+    if present and uuid not in members:
+        members.append(uuid)
     elif not present:
-        members = [item for item in members if item != UUID]
+        members = [item for item in members if item != uuid]
     if not shell.set_strv(key, members):
         raise RuntimeError(f'Could not update {key}')
 
@@ -139,26 +141,30 @@ def apply(dry_run=False):
     if dry_run:
         for schema_id, key, value in values:
             print(f'{schema_id} {key} = {value.print_(True)}')
-        print(f'Enable extension: {UUID}')
+        print(f'Enable extensions: {UUID}, {LOCAL_UUID}')
         return
     if not (DATA / 'icons/Tela-dark/index.theme').exists():
         raise RuntimeError('Tela-dark is missing. Run ./scripts/install.sh first.')
+    if not (DATA / 'gnome-shell/extensions' / LOCAL_UUID / 'stylesheet.css').exists():
+        raise RuntimeError(f'{LOCAL_UUID} is missing. Run ./scripts/install.sh first.')
     check()
     shell = settings('org.gnome.shell')
     if (all(settings(schema_id).get_value(key).equal(value) for schema_id, key, value in values)
-            and UUID in shell.get_strv('enabled-extensions')
-            and UUID not in shell.get_strv('disabled-extensions')):
+            and all(uuid in shell.get_strv('enabled-extensions')
+                    and uuid not in shell.get_strv('disabled-extensions') for uuid in (UUID, LOCAL_UUID))):
         print('Already up to date.')
         return
     save_backup(values)
     for schema_id, key, value in values:
         if not settings(schema_id).set_value(key, value):
             raise RuntimeError(f'Could not write {schema_id} {key}')
-    set_membership(shell, 'enabled-extensions', True)
-    set_membership(shell, 'disabled-extensions', False)
+    for uuid in (UUID, LOCAL_UUID):
+        set_membership(shell, 'enabled-extensions', True, uuid)
+        set_membership(shell, 'disabled-extensions', False, uuid)
     Gio.Settings.sync()
     # GNOME may not discover newly installed extensions until the next login.
-    subprocess.run(['gnome-extensions', 'enable', UUID], check=False)
+    for uuid in (UUID, LOCAL_UUID):
+        subprocess.run(['gnome-extensions', 'enable', uuid], check=False)
     print(f'Profile saved. Original values: {BACKUP}')
     print('Save your work, then log out and log in if the extension is not active.')
 
@@ -178,7 +184,10 @@ def restore():
     shell = settings('org.gnome.shell')
     set_membership(shell, 'enabled-extensions', saved['extension_enabled'])
     set_membership(shell, 'disabled-extensions', saved['extension_disabled'])
+    # The local extension did not exist before the first apply.
+    set_membership(shell, 'enabled-extensions', False, LOCAL_UUID)
     Gio.Settings.sync()
+    subprocess.run(['gnome-extensions', 'disable', LOCAL_UUID], check=False)
     command = 'enable' if saved['extension_enabled'] and not saved['extension_disabled'] else 'disable'
     subprocess.run(['gnome-extensions', command, UUID], check=False)
     print('Previous settings restored. Downloaded themes remain installed.')

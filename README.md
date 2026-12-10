@@ -1,6 +1,6 @@
 # eton-desktop
 
-把 GNOME 桌面調成深色＋毛玻璃風格的個人設定工具。所有設定都寫在版控裡的 profile，可以重複套用，也能還原成套用前的狀態。
+把 GNOME 桌面調成液態玻璃／毛玻璃風格的個人設定工具。所有設定都寫在版控裡的 profile，可以重複套用，也能還原成套用前的狀態。
 
 適用環境：Ubuntu GNOME（Shell 46–51）、Wayland，以一般使用者身分執行，不需要 sudo。
 
@@ -10,6 +10,8 @@
 config/
   sources.json   外部素材的來源：Tela 圖示（固定 commit）、Blur my Shell（固定版本與 sha256）
   profile.json   要寫入的 GSettings 值：{ schema: { key: GVariant 文字 } }
+extensions/
+  panel-text@eton-desktop/  只有 CSS 的小擴充：淺色玻璃頂欄改用深色文字
 scripts/
   install.sh     下載並驗證 sources.json 裡的素材，安裝到 ~/.local/share，最後呼叫 settings.py apply
   settings.py    讀 profile.json、驗證、寫入 GSettings、備份與還原
@@ -47,20 +49,30 @@ tests/
 
 ## 參數說明
 
-### 桌面外觀（`org.gnome.desktop.interface`）
+### 桌面外觀：不由 profile 管理
 
-| key | 目前值 | 說明 |
-|---|---|---|
-| `color-scheme` | `'prefer-dark'` | 深色模式 |
-| `icon-theme` | `'Tela-dark'` | 圖示主題 |
+明暗模式（`color-scheme`）、GTK 主題、強調色和圖示主題都交給系統「外觀」設定，自己手動選，profile 不寫入。目前用的是淺色 `Yaru-olive`，加上自行安裝的 `Frost` 圖示（不在 `sources.json` 裡）。下面的玻璃效果會跟著明暗自動切換，所以換成深色也不用改 profile。
 
-### Shell 元件模糊（Blur my Shell）
+`install.sh` 還是會安裝 Tela 圖示，想用的話可以在「外觀」裡選。`restore` 會用最早的備份，也就是第一次套用前的深色模式加 `Yaru-prussiangreen-dark`，連明暗和圖示一起還原。
 
-`panel`（頂欄）、`overview`（概覽）、`popup`（彈出選單）這幾組都設 `blur = true`，搭配 `style-* = 2`（Blur my Shell 內建的深色樣式）。頂欄另外設 `force-light-text = true`，讓文字維持淺色。
+### Shell 元件：液態玻璃（Blur my Shell v78）
 
-`dash-to-dock`（Dock）刻意設成 `blur = false`。Blur my Shell v76 的 Dock 模糊在登入時會強制整個畫面立即排版（`components/dock/dock_surface.js` 的 `update_size`），這時「顯示應用程式」的格狀畫面還沒有圖示，GNOME Shell 50 的 `IconGridLayout.adaptToSize` 會把欄、列數算成 0 且之後不再重算，結果應用程式清單整個空白，系統紀錄出現 `this._pages[pageIndex] is undefined`。在 Ubuntu Dock + GNOME 50 上實測：開啟時連續兩次登入都重現，關閉後消失。
+| 元件 | `pipeline` | 樣式 | 說明 |
+|---|---|---|---|
+| `panel`（頂欄） | `'pipeline_liquid_glass'` | `style-panel = 4`（自動） | `force-light-text = false`，文字顏色跟著系統主題 |
+| `dash-to-dock`（Dock） | `'pipeline_liquid_glass'` | `style-dash-to-dock = 3`（自動） | |
+| `popup`（彈出選單） | `'pipeline_liquid_glass'` | `style-popup = 3`（自動） | |
+| `overview`（概覽） | `pipeline-auto-mode = true` | `style-components = 4`（自動） | 全螢幕不需要折射，用一般模糊，淺色和深色各一條 |
 
-上游已回報（[aunetx/blur-my-shell#1159](https://github.com/aunetx/blur-my-shell/issues/1159)），修正已在 [#1168](https://github.com/aunetx/blur-my-shell/pull/1168) 合併進 master（2026-10-21），但截至當天 extensions.gnome.org 仍是 v76。等 `config/sources.json` 升到含此修正的版本後，再把 Dock 模糊開回來。
+`pipeline_liquid_glass` 是 Blur my Shell v78 內建的效果組合，包含亮度和飽和度調整、邊緣折射、光澤與內陰影，以及細微雜訊，參數全部用上游預設值。這三個元件都是 static blur（只模糊桌布），所以 GPU 負擔很低。想調整折射強度或光澤，可以在 Blur my Shell 設定的 Pipelines 頁面複製一份再修改，再把 `pipeline` 指向新的 id。
+
+「自動」樣式在 Yaru 主題下會依明暗疊上一層半透明的白或黑。
+
+Ubuntu 的 Yaru shell 主題不論明暗，頂欄文字一律是白色（`#f2f2f2`），所以淺色模式下會變成白字壓在白玻璃上。`extensions/panel-text@eton-desktop` 這個擴充只有一份 `stylesheet.css`，只在頂欄帶有 Blur my Shell 的 `.light-panel` class 時，把文字、圖示和工作區圓點改成 Yaru 淺色版的 `#222222`；錄影／分享指示燈維持白字。深色模式和概覽畫面都不受影響。`install.sh` 會把它複製到 `~/.local/share/gnome-shell/extensions/`，`settings.py apply` 負責啟用，`restore` 會停用它。第一次安裝後需要登出再登入，GNOME 才會載入。
+
+想要更通透，可以把 `style-panel` 改成 `0`（透明），但桌布太亮或太花時，頂欄文字會不好讀。
+
+Dock 模糊在 v76 曾經關閉：v76 在登入時會強制提早排版，讓「顯示應用程式」清單整個空白（[aunetx/blur-my-shell#1159](https://github.com/aunetx/blur-my-shell/issues/1159)）。v78 已包含修正（[#1168](https://github.com/aunetx/blur-my-shell/pull/1168)，`components/dock/stage_update.js` 把更新延後到 Mutter 的 laters 全部跑完之後），所以重新打開。如果再出現應用程式清單空白、系統紀錄有 `this._pages[pageIndex] is undefined`，就把 `dash-to-dock blur` 改回 `false`。
 
 ### 應用程式視窗毛玻璃（`org.gnome.shell.extensions.blur-my-shell.applications`）
 
@@ -71,14 +83,17 @@ tests/
 | `whitelist` | 終端機（Ptyxis、GNOME Terminal、WezTerm）、Nautilus、Chrome、Firefox | 視窗 WM_CLASS，不分大小寫，可用 `*` 萬用字元 |
 | `opacity` | `190` | 視窗不透明度，0–255；越低越通透 |
 | `dynamic-opacity` | `true` | 視窗操作中時自動變得比較不透明 |
-| `sigma` | `40` | 模糊程度；越高越柔和，但 GPU 負擔較大 |
-| `brightness` | `0.75` | 背景亮度，0–1；越低越暗，淺色文字越清楚 |
+| `pipeline-auto-mode` | `true` | 淺色模式用 `pipeline_default_light`，深色模式用 `pipeline_default` |
+
+視窗刻意不用液態玻璃：折射和光澤會干擾終端機與網頁文字的閱讀。
+
+舊版 profile 裡的 `sigma`、`brightness` 在 Blur my Shell 的 schema 中標示為「Deprecated, only read for migration」，寫入後並不會生效，所以已經移除。模糊程度改由 pipeline 決定。
 
 這組值會套用到白名單裡的所有 App，無法個別設定。
 
 要找某個 App 的 WM_CLASS，可以看它 `.desktop` 檔裡的 `StartupWMClass`，或用 Blur my Shell 設定中白名單旁的「挑選視窗」按鈕。
 
-Blur my Shell 的 schema 沒有宣告數值範圍，所以 `opacity`、`sigma`、`brightness` 只會檢查型別，不會檢查範圍。請自己保持在上表的合理區間。
+Blur my Shell 的 schema 沒有宣告數值範圍，所以 `opacity` 與各個樣式 enum 只會檢查型別，不會檢查範圍。請自己保持在上表的合理區間。
 
 ## 測試
 
