@@ -1,38 +1,443 @@
 /*
- * Ubuntu's Yaru shell theme always draws a dark top bar with #f2f2f2 text.
- * Blur my Shell's automatic style puts a light glass panel (.light-panel) under it
- * when the system is light, leaving pale text on a pale background.
- * Only while .light-panel is set, use Yaru's own light-variant colors instead.
- * Dark mode (.dark-panel) and the overview are left untouched.
+ * Yaru + Blur my Shell
+ * Forest Frosted Glass Theme (森林毛玻璃)
+ *
+ * Palette:
+ *   Deep pine glass:   rgba(18, 30, 24, 0.64–0.80)
+ *   Morning mist:      rgba(238, 244, 239, 0.66–0.78)
+ *   Mist white text:   #F3F7F2
+ *   Deep pine ink:     #16241C
+ *   Frosted rim:       rgba(232, 244, 235, 0.18–0.36)
+ *   Fern sage accent:  rgba(167, 192, 128, 0.62) / #B7D19A
  */
-#panel.light-panel .panel-button,
-#panel.light-panel .panel-button.clock-display,
-#panel.light-panel .system-status-icon {
-  color: #222222 !important;
+
+/* ===== Desktop Top Bar (Light Glass) ===== */
+
+#panelBox #panel.light-panel {
+  background-color: rgba(238, 244, 239, 0.66) !important;
+  box-shadow: inset 0 -1px 0 0 rgba(24, 40, 31, 0.12) !important;
 }
 
-#panel.light-panel .panel-button#panelActivities .workspace-dot {
-  background-color: #222222 !important;
+#panelBox #panel.light-panel .panel-button,
+#panelBox #panel.light-panel .panel-button.clock-display,
+#panelBox #panel.light-panel .panel-button .clock,
+#panelBox #panel.light-panel .system-status-icon {
+  color: #16241C !important;
+  text-shadow: none !important;
 }
 
-#panel.light-panel .panel-button:focus,
-#panel.light-panel .panel-button:hover,
-#panel.light-panel .panel-button.clock-display:focus .clock,
-#panel.light-panel .panel-button.clock-display:hover .clock {
-  box-shadow: inset 0 0 0 100px rgba(34, 34, 34, 0.17);
+#panelBox #panel.light-panel .panel-button#panelActivities .workspace-dot {
+  background-color: #16241C !important;
 }
 
-#panel.light-panel .panel-button:active,
-#panel.light-panel .panel-button:checked,
-#panel.light-panel .panel-button.clock-display:active .clock,
-#panel.light-panel .panel-button.clock-display:checked .clock {
-  box-shadow: inset 0 0 0 100px rgba(34, 34, 34, 0.28);
+#panelBox #panel.light-panel .panel-button:focus,
+#panelBox #panel.light-panel .panel-button:hover,
+#panelBox #panel.light-panel .panel-button.clock-display:focus .clock,
+#panelBox #panel.light-panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px rgba(22, 36, 28, 0.10) !important;
 }
 
-/* Keep white text on the red/orange recording and sharing indicators. */
-#panel.light-panel .panel-button.screen-recording-indicator,
-#panel.light-panel .panel-button.screen-sharing-indicator,
-#panel.light-panel .panel-button.screen-recording-indicator .system-status-icon,
-#panel.light-panel .panel-button.screen-sharing-indicator .system-status-icon {
-  color: white !important;
+#panelBox #panel.light-panel .panel-button:active,
+#panelBox #panel.light-panel .panel-button:checked,
+#panelBox #panel.light-panel .panel-button.clock-display:active .clock,
+#panelBox #panel.light-panel .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px rgba(22, 36, 28, 0.18) !important;
+}
+
+#panelBox #panel.light-panel .panel-button.screen-recording-indicator,
+#panelBox #panel.light-panel .panel-button.screen-sharing-indicator,
+#panelBox #panel.light-panel .panel-button.screen-recording-indicator .system-status-icon,
+#panelBox #panel.light-panel .panel-button.screen-sharing-indicator .system-status-icon {
+  color: #ffffff !important;
+}
+
+/* ===== Overview Top Bar (Smoked Pine Frosted Glass) ===== */
+
+#panelBox #panel:overview,
+#panelBox #panel.transparent-panel:overview,
+#panelBox #panel.light-panel:overview,
+#panelBox #panel.dark-panel:overview {
+  background: rgba(16, 28, 22, 0.72) !important;
+  background-color: rgba(16, 28, 22, 0.72) !important;
+  box-shadow: inset 0 -1px 0 0 rgba(235, 247, 238, 0.18) !important;
+}
+
+#panelBox #panel:overview .panel-button,
+#panelBox #panel:overview .panel-button.clock-display,
+#panelBox #panel:overview .panel-button .clock,
+#panelBox #panel:overview .system-status-icon,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button.clock-display,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button .clock,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button .system-status-icon {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(4, 10, 7, 0.55) !important;
+}
+
+#panelBox #panel:overview .panel-button#panelActivities .workspace-dot,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button#panelActivities .workspace-dot {
+  background-color: #FFFFFF !important;
+}
+
+#panelBox #panel:overview .panel-button:hover,
+#panelBox #panel:overview .panel-button:focus,
+#panelBox #panel:overview .panel-button.clock-display:hover .clock,
+#panelBox #panel:overview .panel-button.clock-display:focus .clock,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button:hover,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px rgba(232, 244, 235, 0.14) !important;
+}
+
+#panelBox #panel:overview .panel-button:active,
+#panelBox #panel:overview .panel-button:checked,
+#panelBox #panel:overview .panel-button.clock-display:active .clock,
+#panelBox #panel:overview .panel-button.clock-display:checked .clock,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button:active,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button:checked,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button.clock-display:active .clock,
+#panelBox.bms-panel-overview-light-theme #panel:overview .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px rgba(232, 244, 235, 0.24) !important;
+}
+
+#panelBox #panel:overview .panel-button.screen-recording-indicator,
+#panelBox #panel:overview .panel-button.screen-sharing-indicator,
+#panelBox #panel:overview .panel-button.screen-recording-indicator .system-status-icon,
+#panelBox #panel:overview .panel-button.screen-sharing-indicator .system-status-icon {
+  color: #ffffff !important;
+}
+
+/* ===== Overview App Grid Labels (Forest Mist V2) ===== */
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile {
+  color: #F3F7F2 !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel {
+  color: #F3F7F2 !important;
+  font-weight: 500;
+  background-color: rgba(15, 26, 20, 0.60) !important;
+  border: none !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  text-shadow: 0 1px 3px rgba(4, 10, 7, 0.85);
+}
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:hover,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:focus,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:selected,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:highlighted,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile:hover,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile:focus,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile:hover,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile:focus {
+  background-color: rgba(24, 40, 31, 0.44) !important;
+  border: 1px solid rgba(235, 247, 238, 0.16) !important;
+  border-radius: 24px;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:active,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile:drop,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile:active,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile:drop {
+  background-color: rgba(30, 50, 39, 0.60) !important;
+  border: 1px solid rgba(183, 209, 154, 0.50) !important;
+  border-radius: 24px;
+}
+
+.blurred-overview #overviewGroup .apps-scroll-view .app-grid-running-dot {
+  background-color: #B7D19A !important;
+}
+
+/* ===== Overview App Folders (Forest Mist V2) ===== */
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile.app-folder,
+.blurred-overview.overview-components-light > .overview-tile.app-folder,
+.blurred-overview.overview-components-dark > .overview-tile.app-folder,
+.blurred-overview.overview-components-transparent > .overview-tile.app-folder {
+  color: #F3F7F2 !important;
+  background-color: rgba(18, 31, 24, 0.56) !important;
+  border: 1px solid rgba(235, 247, 238, 0.24) !important;
+  border-radius: 24px;
+  box-shadow: 0 4px 12px rgba(8, 16, 12, 0.12);
+}
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:hover,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:focus,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:selected,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:highlighted,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder:hover,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder:focus,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile.app-folder:hover,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile.app-folder:focus {
+  background-color: rgba(28, 46, 37, 0.64) !important;
+  border: 1px solid rgba(235, 247, 238, 0.26) !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:active,
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder:drop,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder:active,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder:drop {
+  background-color: rgba(36, 58, 47, 0.72) !important;
+  border: 1px solid rgba(183, 209, 154, 0.50) !important;
+}
+
+/* Keep folder names legible over lighter areas of the wallpaper. */
+.blurred-overview.overview-components-light #overviewGroup .apps-scroll-view .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview.overview-components-dark #overviewGroup .apps-scroll-view .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview.overview-components-transparent #overviewGroup .apps-scroll-view .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview.overview-components-light > .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel {
+  color: #F3F7F2 !important;
+  font-weight: 500;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 2px 4px;
+  text-shadow: 0 1px 3px rgba(4, 10, 7, 0.90);
+}
+
+/* ===== App Folder Dialog ===== */
+
+.blurred-overview .app-folder-dialog.appfolder-dialogs-light,
+.blurred-overview .app-folder-dialog.appfolder-dialogs-dark,
+.blurred-overview .app-folder-dialog.appfolder-dialogs-transparent {
+  color: #F3F7F2 !important;
+  background-color: rgba(18, 31, 24, 0.80) !important;
+  border: 1px solid rgba(232, 244, 235, 0.22) !important;
+  box-shadow: 0 12px 32px rgba(6, 12, 9, 0.34);
+}
+
+.blurred-overview .app-folder-dialog .folder-name-container .folder-name-entry,
+.blurred-overview .app-folder-dialog .folder-name-container .folder-name-label,
+.blurred-overview .app-folder-dialog .folder-name-entry,
+.blurred-overview .app-folder-dialog .folder-name-entry StLabel,
+.blurred-overview .app-folder-dialog .folder-name-entry StEntry {
+  color: #F3F7F2 !important;
+}
+
+.blurred-overview .app-folder-dialog .overview-tile,
+.blurred-overview .app-folder-dialog .overview-tile .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview #overviewGroup .app-folder-dialog .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel {
+  color: #FFFFFF !important;
+  font-weight: 600;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0;
+  text-shadow: 0 1px 2px rgba(4, 10, 7, 0.60);
+}
+
+.blurred-overview .app-folder-dialog .overview-tile:hover,
+.blurred-overview .app-folder-dialog .overview-tile:focus {
+  background-color: rgba(232, 244, 235, 0.14) !important;
+}
+
+.blurred-overview .app-folder-dialog .overview-tile:active {
+  background-color: rgba(232, 244, 235, 0.22) !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button,
+.blurred-overview .app-folder-dialog .icon-button,
+.blurred-overview .app-folder-dialog .page-navigation-arrow {
+  color: #F3F7F2 !important;
+  background-color: rgba(232, 244, 235, 0.12) !important;
+  border: 1px solid rgba(232, 244, 235, 0.18) !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button StIcon,
+.blurred-overview .app-folder-dialog .icon-button StIcon,
+.blurred-overview .app-folder-dialog .page-navigation-arrow StIcon,
+.blurred-overview .app-folder-dialog .page-navigation-arrow > StIcon {
+  color: #F3F7F2 !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button:hover,
+.blurred-overview .app-folder-dialog .icon-button:hover,
+.blurred-overview .app-folder-dialog .page-navigation-arrow:hover {
+  background-color: rgba(232, 244, 235, 0.22) !important;
+}
+
+.blurred-overview .app-folder-dialog .page-indicator-icon {
+  background-color: rgba(232, 244, 235, 0.45) !important;
+}
+
+.blurred-overview .app-folder-dialog .page-indicator.active .page-indicator-icon,
+.blurred-overview .app-folder-dialog .page-indicator:checked .page-indicator-icon {
+  background-color: #B7D19A !important;
+}
+
+/* ===== Overview Search Entry & Results ===== */
+
+.blurred-overview.overview-components-light #overviewGroup .search-entry,
+.blurred-overview.overview-components-dark #overviewGroup .search-entry,
+.blurred-overview.overview-components-transparent #overviewGroup .search-entry {
+  color: #FFFFFF !important;
+  background-color: rgba(16, 28, 22, 0.70) !important;
+  border: 1px solid rgba(235, 247, 238, 0.28) !important;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(8, 16, 12, 0.20);
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-entry:hover,
+.blurred-overview.overview-components-dark #overviewGroup .search-entry:hover,
+.blurred-overview.overview-components-transparent #overviewGroup .search-entry:hover {
+  background-color: rgba(20, 35, 27, 0.78) !important;
+  border: 1px solid rgba(235, 247, 238, 0.38) !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-entry:focus,
+.blurred-overview.overview-components-dark #overviewGroup .search-entry:focus,
+.blurred-overview.overview-components-transparent #overviewGroup .search-entry:focus {
+  color: #FFFFFF !important;
+  background-color: rgba(20, 35, 27, 0.84) !important;
+  border: 1px solid rgba(167, 192, 128, 0.68) !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-entry .search-entry-icon,
+.blurred-overview.overview-components-light #overviewGroup .search-entry StLabel.hint-text,
+.blurred-overview.overview-components-dark #overviewGroup .search-entry .search-entry-icon,
+.blurred-overview.overview-components-dark #overviewGroup .search-entry StLabel.hint-text,
+.blurred-overview.overview-components-transparent #overviewGroup .search-entry .search-entry-icon,
+.blurred-overview.overview-components-transparent #overviewGroup .search-entry StLabel.hint-text {
+  color: rgba(244, 250, 245, 0.90) !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-section-content,
+.blurred-overview.overview-components-dark #overviewGroup .search-section-content,
+.blurred-overview.overview-components-transparent #overviewGroup .search-section-content {
+  background-color: rgba(16, 28, 22, 0.80) !important;
+  border: 1px solid rgba(235, 247, 238, 0.22) !important;
+  color: #FFFFFF !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-section-content StLabel,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result StLabel,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result-title,
+.blurred-overview.overview-components-light #overviewGroup .search-provider-icon,
+.blurred-overview.overview-components-light #overviewGroup .search-provider-icon StLabel,
+.blurred-overview.overview-components-light #overviewGroup .list-search-provider-details,
+.blurred-overview.overview-components-light #overviewGroup .search-section .overview-tile,
+.blurred-overview.overview-components-light #overviewGroup .search-section .overview-tile StLabel,
+.blurred-overview.overview-components-light #overviewGroup .search-section .grid-search-result,
+.blurred-overview.overview-components-light #overviewGroup .search-section .grid-search-result StLabel,
+.blurred-overview.overview-components-light #overviewGroup .search-statusbox,
+.blurred-overview.overview-components-light #overviewGroup .search-statusbox StIcon,
+.blurred-overview.overview-components-light #overviewGroup .search-statustext {
+  color: #FFFFFF !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .list-search-result .list-search-result-description {
+  color: rgba(232, 242, 234, 0.86) !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .search-section .overview-tile:hover,
+.blurred-overview.overview-components-light #overviewGroup .search-section .overview-tile:focus,
+.blurred-overview.overview-components-light #overviewGroup .search-section .overview-tile:selected,
+.blurred-overview.overview-components-light #overviewGroup .search-section .grid-search-result:hover,
+.blurred-overview.overview-components-light #overviewGroup .search-section .grid-search-result:focus,
+.blurred-overview.overview-components-light #overviewGroup .search-section .grid-search-result:selected,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result:hover,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result:focus,
+.blurred-overview.overview-components-light #overviewGroup .list-search-result:selected,
+.blurred-overview.overview-components-light #overviewGroup .search-provider-icon:hover,
+.blurred-overview.overview-components-light #overviewGroup .search-provider-icon:focus {
+  background-color: rgba(232, 244, 235, 0.14) !important;
+}
+
+/* ===== Overview Page Navigation Arrow (< / >) ===== */
+
+.blurred-overview.overview-components-light #overviewGroup .page-navigation-arrow,
+.blurred-overview.overview-components-dark #overviewGroup .page-navigation-arrow,
+.blurred-overview.overview-components-transparent #overviewGroup .page-navigation-arrow {
+  background-color: rgba(18, 31, 24, 0.70) !important;
+  border: 1px solid rgba(235, 247, 238, 0.28) !important;
+  color: #FFFFFF !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .page-navigation-arrow > StIcon,
+.blurred-overview.overview-components-dark #overviewGroup .page-navigation-arrow > StIcon,
+.blurred-overview.overview-components-transparent #overviewGroup .page-navigation-arrow > StIcon {
+  color: #FFFFFF !important;
+}
+
+.blurred-overview.overview-components-light #overviewGroup .page-navigation-arrow:hover,
+.blurred-overview.overview-components-light #overviewGroup .page-navigation-arrow:focus,
+.blurred-overview.overview-components-dark #overviewGroup .page-navigation-arrow:hover,
+.blurred-overview.overview-components-dark #overviewGroup .page-navigation-arrow:focus {
+  background-color: rgba(30, 48, 38, 0.78) !important;
+  border: 1px solid rgba(232, 244, 235, 0.36) !important;
+}
+
+/* ===== Quick Settings & Popups (Forest Frosted Glass) ===== */
+
+.bms-popup-background-light .popup-menu-content.quick-settings,
+.bms-popup-surface-light .popup-menu-content.quick-settings {
+  background: rgba(239, 245, 240, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(10, 18, 14, 0.16);
+  color: #16241C !important;
+}
+
+.bms-popup-background-dark .popup-menu-content.quick-settings,
+.bms-popup-surface-dark .popup-menu-content.quick-settings {
+  background: rgba(20, 33, 26, 0.68) !important;
+  border: 1px solid rgba(232, 244, 235, 0.16) !important;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(6, 12, 9, 0.30);
+  color: #F3F7F2 !important;
+}
+
+/* ===== Dock App Menus ===== */
+
+.bms-popup-background-light .dock-app-menu .popup-menu-content,
+.bms-popup-surface-light .dock-app-menu .popup-menu-content {
+  background: rgba(239, 245, 240, 0.96) !important;
+}
+
+.bms-popup-background-dark .dock-app-menu .popup-menu-content,
+.bms-popup-surface-dark .dock-app-menu .popup-menu-content {
+  background: rgba(20, 33, 26, 0.96) !important;
+}
+
+/* ===== Dock (Subtle Forest Mist Glass) ===== */
+
+#dashtodockContainer #dash.light-dash .dash-background,
+#dashtodockContainer #dash.light-dash > .dash-background.light-dash,
+#overviewGroup #dash.light-dash .dash-background,
+#overviewGroup #dash.light-dash > .dash-background.light-dash,
+.multimonitor-dock.light-dash .dash-background.light-dash {
+  background: rgba(238, 244, 239, 0.66) !important;
+  background-color: rgba(238, 244, 239, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+}
+
+#dashtodockContainer #dash.light-dash .app-grid-running-dot,
+#dashtodockContainer #dash.light-dash .app-well-app-running-dot,
+#dashtodockContainer #dash.light-dash .running-dot,
+#overviewGroup #dash.light-dash .app-grid-running-dot,
+#overviewGroup #dash.light-dash .running-dot {
+  background-color: #405758 !important;
+  color: #405758 !important;
+}
+
+#dashtodockContainer #dash.light-dash .show-apps-icon,
+#dashtodockContainer #dash.light-dash .show-apps .overview-icon,
+#overviewGroup #dash.light-dash .show-apps-icon,
+#overviewGroup #dash.light-dash .show-apps .overview-icon {
+  color: #16241C !important;
+}
+
+#dashtodockContainer #dash.dark-dash .dash-background,
+#dashtodockContainer #dash.dark-dash > .dash-background.dark-dash,
+#overviewGroup #dash.dark-dash .dash-background,
+#overviewGroup #dash.dark-dash > .dash-background.dark-dash,
+.multimonitor-dock.dark-dash .dash-background.dark-dash {
+  background: rgba(20, 33, 26, 0.60) !important;
+  background-color: rgba(20, 33, 26, 0.60) !important;
+  border: 1px solid rgba(232, 244, 235, 0.14) !important;
 }
