@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+"""Single entry point for eton-desktop."""
+import sys
+
+from desktop.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

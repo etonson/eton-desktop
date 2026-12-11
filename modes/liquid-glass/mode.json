@@ -1,0 +1,13 @@
+{
+  "name": "liquid-glass",
+  "description": "液態玻璃（Blur my Shell v78 pipeline_liquid_glass，自動跟隨系統明暗＋淺色頂欄深色字；不動系統明暗、圖示、桌布與 WezTerm）",
+  "required_assets": [
+    "blur_my_shell",
+    "panel-text@eton-desktop"
+  ],
+  "extensions": [
+    "blur-my-shell@aunetx",
+    "panel-text@eton-desktop"
+  ],
+  "gsettings": "gsettings.json"
+}

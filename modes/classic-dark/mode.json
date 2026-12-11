@@ -1,0 +1,12 @@
+{
+  "name": "classic-dark",
+  "description": "經典深色毛玻璃（深色模式＋Tela-dark 圖示＋一般深色模糊；不動桌布與 WezTerm）",
+  "required_assets": [
+    "tela",
+    "blur_my_shell"
+  ],
+  "extensions": [
+    "blur-my-shell@aunetx"
+  ],
+  "gsettings": "gsettings.json"
+}

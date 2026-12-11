@@ -2,12 +2,14 @@
   "org.gnome.shell.extensions.blur-my-shell.panel": {
     "blur": "true",
     "pipeline": "'pipeline_liquid_glass'",
+    "pipeline-auto-mode": "false",
     "style-panel": "4",
     "force-light-text": "false"
   },
   "org.gnome.shell.extensions.blur-my-shell.dash-to-dock": {
     "blur": "true",
     "pipeline": "'pipeline_liquid_glass'",
+    "pipeline-auto-mode": "false",
     "style-dash-to-dock": "3"
   },
   "org.gnome.shell.extensions.blur-my-shell.overview": {
@@ -18,6 +20,7 @@
   "org.gnome.shell.extensions.blur-my-shell.popup": {
     "blur": "true",
     "pipeline": "'pipeline_liquid_glass'",
+    "pipeline-auto-mode": "false",
     "style-popup": "3"
   },
   "org.gnome.shell.extensions.blur-my-shell.applications": {

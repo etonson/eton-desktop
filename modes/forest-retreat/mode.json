@@ -1,0 +1,20 @@
+{
+  "name": "forest-retreat",
+  "description": "森林靜居（深色 GNOME＋Tela-dark＋深色毛玻璃＋霧湖松林桌布＋WezTerm Everforest Dark Medium 配色）",
+  "required_assets": [
+    "tela",
+    "blur_my_shell"
+  ],
+  "extensions": [
+    "blur-my-shell@aunetx"
+  ],
+  "gsettings": "gsettings.json",
+  "wallpaper": {
+    "source": "assets/rowan-heuvel-misty-lake.jpg",
+    "sha256": "07657bcbad7a96dd3e501bebe5216a19bef2fd6583e7ec2b588a3fbf5ec498b5",
+    "options": "zoom"
+  },
+  "wezterm": {
+    "source": "wezterm.lua"
+  }
+}
