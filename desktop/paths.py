@@ -7,6 +7,7 @@ CONFIG_DIR = PROJECT / "config"
 SOURCES_FILE = CONFIG_DIR / "sources.json"
 EXTENSIONS_DIR = PROJECT / "extensions"
 MODES_DIR = PROJECT / "modes"
+THEMES_DIR = PROJECT / "themes"
 
 
 def data_dir() -> Path:

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 
-from . import gsettings, paths, sources
+from . import gsettings, paths, sources, theme
 
 
 @dataclass(frozen=True)
@@ -20,6 +20,16 @@ class WallpaperSpec:
 @dataclass(frozen=True)
 class WezTermSpec:
     source: Path
+
+
+@dataclass(frozen=True)
+class ShellThemeSpec:
+    extension: str
+    template: str
+    palette: Path
+
+    def installed_stylesheet_path(self) -> Path:
+        return paths.extension_dir(self.extension) / "stylesheet.css"
 
 
 class ModeStrategy(ABC):
@@ -53,6 +63,9 @@ class ModeStrategy(ABC):
     def wezterm(self) -> WezTermSpec | None:
         return None
 
+    def shell_theme(self) -> ShellThemeSpec | None:
+        return None
+
     def gsettings_file(self) -> Path | None:
         return None
 
@@ -70,6 +83,9 @@ class ModeStrategy(ABC):
         wt = self.wezterm()
         if wt is not None and not wt.source.is_file():
             raise RuntimeError(f"WezTerm theme file missing for mode '{self.name}': {wt.source}")
+        st = self.shell_theme()
+        if st is not None:
+            self.render_shell_stylesheet()
 
     def effective_gsettings(self) -> dict[str, dict[str, str]]:
         merged: dict[str, dict[str, str]] = {
@@ -87,6 +103,12 @@ class ModeStrategy(ABC):
             return None
         header = f"-- Managed by eton-desktop (mode: {self.name}). Do not edit by hand.\n"
         return header + wt.source.read_text(encoding="utf-8")
+
+    def render_shell_stylesheet(self) -> str | None:
+        st = self.shell_theme()
+        if st is None:
+            return None
+        return theme.render_shell_theme(st.template, st.palette, self.name)
 
 
 class FileModeStrategy(ModeStrategy):
@@ -118,6 +140,16 @@ class FileModeStrategy(ModeStrategy):
         )
         wt = self._manifest.get("wezterm")
         self._wezterm = WezTermSpec(source=mode_dir / wt["source"]) if wt else None
+        st = self._manifest.get("shell_theme")
+        self._shell_theme = (
+            ShellThemeSpec(
+                extension=st["extension"],
+                template=st["template"],
+                palette=mode_dir / st["palette"],
+            )
+            if st
+            else None
+        )
 
     @property
     def name(self) -> str:
@@ -144,6 +176,9 @@ class FileModeStrategy(ModeStrategy):
 
     def wezterm(self) -> WezTermSpec | None:
         return self._wezterm
+
+    def shell_theme(self) -> ShellThemeSpec | None:
+        return self._shell_theme
 
 
 class ModeRegistry:

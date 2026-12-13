@@ -1,0 +1,13 @@
+{
+  "name": "Neutral Light Panel Text",
+  "primitives": {
+    "ink_dark": "#222222",
+    "white": "#FFFFFF"
+  },
+  "semantics": {
+    "text_on_light": "ink_dark",
+    "state_on_light_hover": "rgba(ink_dark, 0.17)",
+    "state_on_light_active": "rgba(ink_dark, 0.28)",
+    "text_indicator": "white"
+  }
+}

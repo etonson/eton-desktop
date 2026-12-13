@@ -1,0 +1,21 @@
+{
+  "name": "forest-glass",
+  "description": "森林毛玻璃（Liquid Glass 折射＋森林松霧兩層色票毛玻璃＋WezTerm Everforest；不接管系統明暗、圖示與桌布）",
+  "required_assets": [
+    "blur_my_shell",
+    "panel-text@eton-desktop"
+  ],
+  "extensions": [
+    "blur-my-shell@aunetx",
+    "panel-text@eton-desktop"
+  ],
+  "gsettings": "gsettings.json",
+  "shell_theme": {
+    "extension": "panel-text@eton-desktop",
+    "template": "shell/frosted-glass",
+    "palette": "palette.json"
+  },
+  "wezterm": {
+    "source": "wezterm.lua"
+  }
+}

@@ -43,6 +43,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_set.add_argument("key", help="GSettings key name")
     p_set.add_argument("value", help="GVariant text value")
 
+    p_render = sub.add_parser("render-css", help="Render a mode's shell stylesheet to stdout")
+    p_render.add_argument("mode", nargs="?", help="Mode name (defaults to active or default)")
+
     return parser
 
 
@@ -73,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
             engine.restore()
         elif args.command == "set":
             engine.set_value(args.mode, args.schema, args.key, args.value)
+        elif args.command == "render-css":
+            print(engine.render_css(args.mode), end="")
     except (OSError, RuntimeError, GLib.Error, ValueError, subprocess.SubprocessError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

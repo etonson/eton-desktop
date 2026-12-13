@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
 
 from gi.repository import Gio, GLib
 
@@ -101,6 +102,31 @@ class DesktopEngine:
             return not target.exists()
         return target.is_file() and target.read_text(encoding="utf-8") == rendered
 
+    def _shell_stylesheet_is_current(self, strategy: ModeStrategy) -> bool:
+        st = strategy.shell_theme()
+        if st is None:
+            return True
+        target = st.installed_stylesheet_path()
+        rendered = strategy.render_shell_stylesheet()
+        return target.is_file() and target.read_text(encoding="utf-8") == rendered
+
+    def _sync_shell_stylesheet(self, strategy: ModeStrategy) -> bool:
+        """Render and write the mode's shell stylesheet. Returns True if file changed."""
+        st = strategy.shell_theme()
+        if st is None:
+            return False
+        rendered = strategy.render_shell_stylesheet()
+        assert rendered is not None
+        target = st.installed_stylesheet_path()
+        if target.is_file() and target.read_text(encoding="utf-8") == rendered:
+            return False
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(".css.tmp")
+        temp.write_text(rendered, encoding="utf-8")
+        os.chmod(temp, 0o644)
+        temp.replace(target)
+        return True
+
     def _install_wallpaper(self, strategy: ModeStrategy) -> Path | None:
         """Ensure wallpaper file is installed. Returns path if newly created."""
         wp = strategy.wallpaper()
@@ -182,6 +208,12 @@ class DesktopEngine:
             wp = strategy.wallpaper()
             if wp is not None:
                 print(f"  wallpaper: {wp.source.relative_to(paths.PROJECT)} -> {wp.installed_path()}")
+            st = strategy.shell_theme()
+            if st is not None:
+                print(
+                    f"  shell stylesheet: render {st.template} + {st.palette.relative_to(paths.PROJECT)} "
+                    f"-> {st.installed_stylesheet_path()}"
+                )
             wt = strategy.wezterm()
             if wt is not None:
                 print(f"  wezterm theme: write {paths.wezterm_theme_file()}")
@@ -223,6 +255,7 @@ class DesktopEngine:
             and exts_match
             and self._wallpaper_is_current(strategy)
             and self._wezterm_is_current(strategy)
+            and self._shell_stylesheet_is_current(strategy)
         )
         if up_to_date:
             if prev_state is None or prev_state.get("mode") != strategy.name:
@@ -243,6 +276,9 @@ class DesktopEngine:
         for schema_id, key in rel_keys:
             self._restore_single_key(saved, schema_id, key)
 
+        was_enabled = set(shell.get_strv("enabled-extensions"))
+        css_changed = self._sync_shell_stylesheet(strategy)
+
         for uuid in target_exts:
             gsettings.set_membership(shell, "enabled-extensions", True, uuid)
             gsettings.set_membership(shell, "disabled-extensions", False, uuid)
@@ -250,7 +286,11 @@ class DesktopEngine:
             self._restore_single_extension(shell, saved, uuid)
 
         gsettings.sync()
+        st = strategy.shell_theme()
         for uuid in target_exts:
+            if css_changed and st is not None and uuid == st.extension and uuid in was_enabled:
+                subprocess.run(["gnome-extensions", "disable", uuid], check=False)
+                time.sleep(0.3)
             subprocess.run(["gnome-extensions", "enable", uuid], check=False)
 
         self._sync_wezterm_theme(strategy)
@@ -313,6 +353,11 @@ class DesktopEngine:
             print(f"  {schema_id} {key}: {gsettings.get_value(schema_id, key).print_(True)}")
         wt = paths.wezterm_theme_file()
         print(f"WezTerm theme file: {wt} ({'present' if wt.exists() else 'absent'})")
+        st = strategy.shell_theme()
+        if st is not None:
+            css_path = st.installed_stylesheet_path()
+            css_state = "up to date" if self._shell_stylesheet_is_current(strategy) else "out of date"
+            print(f"Shell stylesheet: {css_path} ({css_state})")
         bp = paths.backup_file()
         print(f"Backup: {bp} ({'exists' if bp.exists() else 'not created'})")
         for uuid in strategy.extensions():
@@ -333,3 +378,10 @@ class DesktopEngine:
             f"[{mode_name}] {schema_id} {key} = {text} "
             f"(saved to {target.relative_to(paths.PROJECT)}; run apply to activate)"
         )
+
+    def render_css(self, mode_name: str | None = None) -> str:
+        strategy = self.registry.get(self.resolve_mode_name(mode_name))
+        rendered = strategy.render_shell_stylesheet()
+        if rendered is None:
+            raise RuntimeError(f"Mode '{strategy.name}' does not define a shell_theme.")
+        return rendered

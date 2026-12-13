@@ -9,5 +9,10 @@
     "blur-my-shell@aunetx",
     "panel-text@eton-desktop"
   ],
-  "gsettings": "gsettings.json"
+  "gsettings": "gsettings.json",
+  "shell_theme": {
+    "extension": "panel-text@eton-desktop",
+    "template": "shell/light-panel-text",
+    "palette": "palette.json"
+  }
 }

@@ -1,0 +1,29 @@
+/* ===== Quick Settings & Popups (深淺雙模式 24px 圓角快速設定卡片與 0.96 高不透明度 Dock 右鍵選單) ===== */
+
+@expand bms-popup-light {
+  .popup-menu-content.quick-settings {
+    background: {{glass_light_elevated}} !important;
+    border: {{rim_white_strong}} !important;
+    border-radius: {{radius_card}};
+    box-shadow: {{shadow_glass_light}};
+    color: {{text_on_light}} !important;
+  }
+
+  .dock-app-menu .popup-menu-content {
+    background: {{glass_light_solid}} !important;
+  }
+}
+
+@expand bms-popup-dark {
+  .popup-menu-content.quick-settings {
+    background: {{glass_dark_popup}} !important;
+    border: {{rim_light_subtle}} !important;
+    border-radius: {{radius_card}};
+    box-shadow: {{shadow_glass_dark}};
+    color: {{text_on_dark}} !important;
+  }
+
+  .dock-app-menu .popup-menu-content {
+    background: {{glass_dark_solid}} !important;
+  }
+}

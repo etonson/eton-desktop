@@ -8,7 +8,8 @@
 
 | 模式名稱 | 預設 | GNOME 明暗與圖示 | Shell／視窗模糊 | 桌布 | WezTerm 配色 |
 |---|---|---|---|---|---|
-| `liquid-glass` | 是 | 不接管（跟隨系統設定） | 頂欄／Dock／彈出選單用 `pipeline_liquid_glass`（自動明暗）＋ `panel-text@eton-desktop` 淺色頂欄深色字；概覽與白名單視窗用一般毛玻璃 | 不接管 | 不接管（清除外部覆寫） |
+| `forest-glass` | 是 | 不接管（跟隨系統設定） | 頂欄／Dock／彈出選單用 `pipeline_liquid_glass`（自動明暗）＋ 森林松霧兩層 Design Tokens 毛玻璃 CSS；概覽與白名單視窗用一般毛玻璃 | 不接管 | 輸出 Forest Glass Everforest（`#1E2320`，`opacity = 0.96`） |
+| `liquid-glass` | — | 不接管（跟隨系統設定） | 頂欄／Dock／彈出選單用 `pipeline_liquid_glass`（自動明暗）＋ 中性淺色頂欄深色字（`#222222`）；概覽與白名單視窗用一般毛玻璃 | 不接管 | 不接管（清除外部覆寫） |
 | `forest-retreat` | — | 深色（`prefer-dark`）＋ `Tela-dark` | 一般深色毛玻璃（`pipeline_default`，`style-* = 2`） | 霧湖松林（Rowan Heuvel，SHA256 驗證） | 輸出 Everforest Dark Medium（`opacity = 0.96`） |
 | `classic-dark` | — | 深色（`prefer-dark`）＋ `Tela-dark` | 一般深色毛玻璃（`pipeline_default`，`style-* = 2`） | 不接管 | 不接管（清除外部覆寫） |
 
@@ -25,18 +26,24 @@ eton-desktop/
 │   ├── cli.py                      # 命令列介面
 │   ├── engine.py                   # Context：套用、切換、還原、狀態、檢查
 │   ├── strategy.py                 # ModeStrategy 介面、FileModeStrategy、ModeRegistry
+│   ├── theme.py                    # 純 Python 兩層 Design Tokens 解析與選擇器展開器（無 Sass 依賴）
 │   ├── sources.py                  # 共用素材檢查與安裝（config/sources.json 與本地擴充）
 │   ├── gsettings.py                # GSettings schema 驗證與讀寫
 │   ├── backup.py                   # 初始設定備份與 active-mode 狀態
 │   └── paths.py                    # XDG 路徑集中管理
+├── themes/                         # 共用 GNOME Shell 元件 CSS 樣板（不寫死色碼）
+│   └── shell/
+│       ├── frosted-glass/          # 完整毛玻璃元件（panel / overview / popups / dock）
+│       └── light-panel-text/       # 中性淺色頂欄深色字樣板
 ├── modes/                          # 各模式策略（每個資料夾即一個策略）
-│   ├── liquid-glass/               # mode.json + gsettings.json
+│   ├── forest-glass/               # mode.json + gsettings.json + palette.json + wezterm.lua + README.md
+│   ├── liquid-glass/               # mode.json + gsettings.json + palette.json
 │   ├── forest-retreat/             # mode.json + gsettings.json + wezterm.lua + assets/
 │   └── classic-dark/               # mode.json + gsettings.json
 ├── config/
 │   └── sources.json                # 鎖定版本的外部素材（Tela 圖示 commit、Blur my Shell v78 + sha256）
 ├── extensions/
-│   └── panel-text@eton-desktop/    # 只有 CSS 的本地擴充：淺色玻璃頂欄改用深色文字
+│   └── panel-text@eton-desktop/    # 本地樣式擴充：apply 時由 theme.py 渲染該模式 CSS 至安裝目錄
 └── tests/
     └── test_desktop.py             # 策略註冊、模式切換、備份相容與實機 schema 驗證測試
 ```
@@ -69,8 +76,10 @@ ansible-playbook playbooks/workspace.yml -e desktop_mode=forest-retreat
 ./eton-desktop install forest-retreat       # 安裝指定模式所需素材並套用
 
 ./eton-desktop apply --dry-run              # 預覽套用內容（不寫入）
-./eton-desktop apply liquid-glass           # 切換為液態玻璃模式
+./eton-desktop apply forest-glass           # 切換為森林毛玻璃模式（預設）
+./eton-desktop apply liquid-glass           # 切換為中性液態玻璃模式
 ./eton-desktop apply forest-retreat --install  # 若缺素材自動補裝並切換
+./eton-desktop render-css forest-glass      # 預覽由兩層 Design Tokens 渲染出的 GNOME Shell CSS
 ./eton-desktop status                       # 顯示目前啟用模式、各 key 實際值與備份位置
 ./eton-desktop restore                      # 還原成第一次套用前的原始系統狀態
 
@@ -107,9 +116,11 @@ end
 
 ## 技術備註
 
-- **液態玻璃（`liquid-glass`）**：使用 Blur my Shell v78 內建的 `pipeline_liquid_glass`（static blur），頂欄、Dock 與彈出選單設為自動樣式跟隨系統明暗。Ubuntu Yaru 在淺色模式下頂欄預設仍是白字，因此透過 [panel-text@eton-desktop](extensions/panel-text@eton-desktop/stylesheet.css) 在 `.light-panel` 狀態下改用 `#222222` 深色字。
+- **兩層 Design Tokens（無 Sass 依賴）**：GNOME Shell（St / Cogl）不支援瀏覽器的 CSS Custom Properties（`var(--...)`）與 CSS Color 4 斜線語法。[desktop/theme.py](desktop/theme.py) 讀取各模式的 `palette.json`（`primitives` 基礎色票 → `semantics` 語意角色），展開 [themes/shell/](themes/shell/) 裡的 `@expand` 選擇器群組，在 `apply` 時直接輸出標準 `rgba(r, g, b, a)` 到 `~/.local/share/gnome-shell/extensions/panel-text@eton-desktop/stylesheet.css`，不改動 git 工作樹，完全相容 `eton-ansible`。
+- **森林毛玻璃（`forest-glass`）設計與元素說明**：完整色彩系統（Deep pine glass、Morning mist、Mist white text、Deep pine ink、Frosted rim、Fern sage accent）與各 UI 元件結構（Desktop/Overview Top Bar、App Grid & Folders、Search & Results、Quick Settings & Popups、Dock）見 [modes/forest-glass/README.md](modes/forest-glass/README.md)。
+- **液態玻璃（`liquid-glass`）**：與 `forest-glass` 同樣使用 Blur my Shell v78 的 `pipeline_liquid_glass`（static blur）並自動跟隨系統明暗，但只套用中性的淺色頂欄深色字（`#222222`）。
 - **Dock 模糊修正**：Blur my Shell v76 曾因提早排版導致「顯示應用程式」空白（[aunetx/blur-my-shell#1159](https://github.com/aunetx/blur-my-shell/issues/1159)），v78 已納入 [#1168](https://github.com/aunetx/blur-my-shell/pull/1168) 修正。
-- **白名單視窗模糊**：三個模式皆僅對終端機（Ptyxis、GNOME Terminal、WezTerm）、Nautilus、Chrome 與 Firefox 套用一般毛玻璃（`opacity = 190`、`dynamic-opacity = true`），避免折射干擾閱讀。
+- **白名單視窗模糊**：四個模式皆僅對終端機（Ptyxis、GNOME Terminal、WezTerm）、Nautilus、Chrome 與 Firefox 套用一般毛玻璃（`opacity = 190`、`dynamic-opacity = true`），避免折射干擾閱讀。
 - **森林靜居桌布來源**：Rowan Heuvel 霧湖松林照片之授權、原始連結與 SHA256 見 [modes/forest-retreat/assets/SOURCE.md](modes/forest-retreat/assets/SOURCE.md)。
 
 ## 測試

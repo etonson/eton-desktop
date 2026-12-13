@@ -9,6 +9,7 @@ import zipfile
 
 from . import paths
 
+LOCAL_EXTENSION_BASE_FILES = ("metadata.json", "extension.js")
 LOCAL_EXTENSION_FILES = ("metadata.json", "extension.js", "stylesheet.css")
 
 
@@ -51,14 +52,15 @@ def asset_is_current(asset_name: str) -> bool:
     if is_local_extension(asset_name):
         src_dir = paths.EXTENSIONS_DIR / asset_name
         dst_dir = paths.extension_dir(asset_name)
-        for filename in LOCAL_EXTENSION_FILES:
+        for filename in LOCAL_EXTENSION_BASE_FILES:
             src = src_dir / filename
             dst = dst_dir / filename
             if not src.exists() or not dst.exists():
                 return False
             if sha256_file(src) != sha256_file(dst):
                 return False
-        return True
+        # stylesheet.css may be rendered dynamically per mode by desktop.engine.
+        return (dst_dir / "stylesheet.css").is_file()
 
     raise RuntimeError(f"Unknown asset: {asset_name}")
 
@@ -113,11 +115,17 @@ def _install_local_extension(uuid: str) -> None:
     src_dir = paths.EXTENSIONS_DIR / uuid
     dst_dir = paths.extension_dir(uuid)
     print(f"Installing local extension {uuid}...")
-    if dst_dir.exists():
-        shutil.rmtree(dst_dir)
     dst_dir.mkdir(parents=True, exist_ok=True)
-    for filename in LOCAL_EXTENSION_FILES:
-        shutil.copy2(src_dir / filename, dst_dir / filename)
+    for filename in LOCAL_EXTENSION_BASE_FILES:
+        temp = dst_dir / f".{filename}.tmp"
+        shutil.copy2(src_dir / filename, temp)
+        temp.replace(dst_dir / filename)
+    fallback_css = src_dir / "stylesheet.css"
+    dst_css = dst_dir / "stylesheet.css"
+    if fallback_css.is_file() and not dst_css.exists():
+        temp = dst_dir / ".stylesheet.css.tmp"
+        shutil.copy2(fallback_css, temp)
+        temp.replace(dst_css)
 
 
 def ensure_assets(asset_names: list[str]) -> bool:

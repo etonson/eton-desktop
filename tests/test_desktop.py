@@ -19,7 +19,7 @@ from gi.repository import GLib
 PROJECT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT))
 
-from desktop import backup, cli, gsettings, paths, sources  # noqa: E402
+from desktop import backup, cli, gsettings, paths, sources, theme  # noqa: E402
 from desktop.engine import DesktopEngine  # noqa: E402
 from desktop.strategy import ModeRegistry, ModeStrategy  # noqa: E402
 
@@ -121,9 +121,9 @@ class FakeGSettingsStore:
 
 
 class ModeDiscoveryAndManifestTest(unittest.TestCase):
-    def test_discovers_all_three_modes(self):
+    def test_discovers_all_four_modes(self):
         registry = ModeRegistry()
-        self.assertEqual(registry.names(), ["classic-dark", "forest-retreat", "liquid-glass"])
+        self.assertEqual(registry.names(), ["classic-dark", "forest-glass", "forest-retreat", "liquid-glass"])
 
     def test_unknown_mode_raises_helpful_error(self):
         registry = ModeRegistry()
@@ -175,6 +175,42 @@ class ModeDiscoveryAndManifestTest(unittest.TestCase):
         self.assertIn("Managed by eton-desktop (mode: forest-retreat)", rendered)
         self.assertIn("window_background_opacity = 0.96", rendered)
         self.assertIn('background = "#2D353B"', rendered)
+
+    def test_shell_theme_tokens_and_macros_render_valid_st_css(self):
+        registry = ModeRegistry()
+        forest = registry.get("forest-glass")
+        forest_css = forest.render_shell_stylesheet()
+        self.assertIsNotNone(forest_css)
+        theme.validate_st_css(forest_css)
+        self.assertIn("rgba(15, 26, 20, 0.41)", forest_css)
+        self.assertIn("rgba(86, 88, 74, 0.41)", forest_css)
+        self.assertIn("rgba(28, 46, 37, 0.40)", forest_css)
+        self.assertIn(
+            ".blurred-overview.overview-components-dark #overviewGroup .search-section-content StLabel",
+            forest_css,
+        )
+        self.assertIn(
+            ".blurred-overview.overview-components-transparent #overviewGroup .search-entry",
+            forest_css,
+        )
+
+        liquid = registry.get("liquid-glass")
+        liquid_css = liquid.render_shell_stylesheet()
+        self.assertIsNotNone(liquid_css)
+        theme.validate_st_css(liquid_css)
+        self.assertIn("color: #222222 !important;", liquid_css)
+        self.assertNotIn("rgba(15, 26, 20", liquid_css)
+
+        classic = registry.get("classic-dark")
+        self.assertIsNone(classic.render_shell_stylesheet())
+
+    def test_theme_rejects_undefined_token_and_css_vars(self):
+        with self.assertRaisesRegex(RuntimeError, "Unknown color primitive"):
+            theme.resolve_tokens({"primitives": {}, "semantics": {"bg": "rgba(missing, 0.5)"}})
+        with self.assertRaisesRegex(RuntimeError, "Custom Properties"):
+            theme.validate_st_css("#panel { color: var(--fg); }")
+        with self.assertRaisesRegex(RuntimeError, "CSS Color 4"):
+            theme.validate_st_css("#panel { color: rgb(18 31 24 / 0.5); }")
 
 
 class EngineSwitchAndRestoreTest(unittest.TestCase):
@@ -246,11 +282,11 @@ class EngineSwitchAndRestoreTest(unittest.TestCase):
             self.assertFalse(changed_again)
             self.assertIn("Already up to date.", buf.getvalue())
 
-            # 3. Switch forest-retreat -> liquid-glass
+            # 3. Switch forest-retreat -> forest-glass renders forest frosted CSS & keeps WezTerm
             buf = io.StringIO()
             with redirect_stdout(buf):
-                switched = engine.apply("liquid-glass")
-            self.assertTrue(switched)
+                switched_fg = engine.apply("forest-glass")
+            self.assertTrue(switched_fg)
             # Relinquished keys restored to original pre-eton-desktop state
             self.assertIsNone(self.store.get_user_value("org.gnome.desktop.interface", "color-scheme"))
             self.assertEqual(
@@ -258,15 +294,33 @@ class EngineSwitchAndRestoreTest(unittest.TestCase):
                 "'Frost'",
             )
             self.assertIsNone(self.store.get_user_value("org.gnome.desktop.background", "picture-uri"))
-            # Liquid glass keys & extension active; WezTerm override removed
+            self.assertIn("panel-text@eton-desktop", self.store.shell.get_strv("enabled-extensions"))
+            installed_css = paths.extension_dir("panel-text@eton-desktop") / "stylesheet.css"
+            self.assertTrue(installed_css.is_file())
+            self.assertIn("mode: forest-glass", installed_css.read_text(encoding="utf-8"))
+            self.assertTrue(paths.wezterm_theme_file().is_file())
+
+            # Re-applying forest-glass is idempotent
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                changed_fg_again = engine.apply("forest-glass")
+            self.assertFalse(changed_fg_again)
+            self.assertIn("Already up to date.", buf.getvalue())
+
+            # 4. Switch forest-glass -> liquid-glass re-renders neutral CSS & removes WezTerm override
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                switched = engine.apply("liquid-glass")
+            self.assertTrue(switched)
             self.assertEqual(
                 self.store.get_value("org.gnome.shell.extensions.blur-my-shell.panel", "pipeline").text,
                 "'pipeline_liquid_glass'",
             )
             self.assertIn("panel-text@eton-desktop", self.store.shell.get_strv("enabled-extensions"))
+            self.assertIn("mode: liquid-glass", installed_css.read_text(encoding="utf-8"))
             self.assertFalse(paths.wezterm_theme_file().exists())
 
-            # 4. Switch liquid-glass -> classic-dark disables relinquished panel-text extension
+            # 5. Switch liquid-glass -> classic-dark disables relinquished panel-text extension
             buf = io.StringIO()
             with redirect_stdout(buf):
                 engine.apply("classic-dark")
@@ -276,7 +330,7 @@ class EngineSwitchAndRestoreTest(unittest.TestCase):
                 "'pipeline_default'",
             )
 
-            # 5. Full restore brings everything back to original state
+            # 6. Full restore brings everything back to original state
             buf = io.StringIO()
             with redirect_stdout(buf):
                 engine.restore()
@@ -347,8 +401,15 @@ class EngineSwitchAndRestoreTest(unittest.TestCase):
             rc = cli.main(["list"])
         self.assertEqual(rc, 0)
         output = buf.getvalue()
-        for mode in ("liquid-glass", "forest-retreat", "classic-dark"):
+        for mode in ("forest-glass", "liquid-glass", "forest-retreat", "classic-dark"):
             self.assertIn(mode, output)
+
+    def test_cli_render_css_succeeds(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli.main(["render-css", "forest-glass"])
+        self.assertEqual(rc, 0)
+        self.assertIn("mode: forest-glass", buf.getvalue())
 
 
 @unittest.skipUnless(has_schema(APPS), "Blur my Shell schemas are not installed")

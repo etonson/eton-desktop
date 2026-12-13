@@ -1,0 +1,86 @@
+/* ===== Desktop Top Bar (淺色晨霧玻璃頂部列與內陰影互動回饋) ===== */
+
+#panelBox #panel.light-panel {
+  background-color: {{glass_light_base}} !important;
+  box-shadow: inset 0 -1px 0 0 {{rim_dark_line}} !important;
+}
+
+#panelBox #panel.light-panel .panel-button,
+#panelBox #panel.light-panel .panel-button.clock-display,
+#panelBox #panel.light-panel .panel-button .clock,
+#panelBox #panel.light-panel .system-status-icon {
+  color: {{text_on_light}} !important;
+  text-shadow: none !important;
+}
+
+#panelBox #panel.light-panel .panel-button#panelActivities .workspace-dot {
+  background-color: {{text_on_light}} !important;
+}
+
+#panelBox #panel.light-panel .panel-button:focus,
+#panelBox #panel.light-panel .panel-button:hover,
+#panelBox #panel.light-panel .panel-button.clock-display:focus .clock,
+#panelBox #panel.light-panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_light_hover}} !important;
+}
+
+#panelBox #panel.light-panel .panel-button:active,
+#panelBox #panel.light-panel .panel-button:checked,
+#panelBox #panel.light-panel .panel-button.clock-display:active .clock,
+#panelBox #panel.light-panel .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_light_active}} !important;
+}
+
+#panelBox #panel.light-panel .panel-button.screen-recording-indicator,
+#panelBox #panel.light-panel .panel-button.screen-sharing-indicator,
+#panelBox #panel.light-panel .panel-button.screen-recording-indicator .system-status-icon,
+#panelBox #panel.light-panel .panel-button.screen-sharing-indicator .system-status-icon {
+  color: {{text_indicator}} !important;
+}
+
+/* ===== Overview Top Bar (總覽模式煙燻松綠深色玻璃與高對比白字) ===== */
+
+#panelBox #panel:overview,
+#panelBox #panel.transparent-panel:overview,
+#panelBox #panel.light-panel:overview,
+#panelBox #panel.dark-panel:overview {
+  background: {{glass_dark_panel}} !important;
+  background-color: {{glass_dark_panel}} !important;
+  box-shadow: inset 0 -1px 0 0 {{rim_light_line}} !important;
+}
+
+@expand panel-overview {
+  .panel-button,
+  .panel-button.clock-display,
+  .panel-button .clock,
+  .system-status-icon,
+  .panel-button .system-status-icon {
+    color: {{text_on_dark_strong}} !important;
+    text-shadow: {{text_shadow_panel}} !important;
+  }
+
+  .panel-button#panelActivities .workspace-dot {
+    background-color: {{text_on_dark_strong}} !important;
+  }
+
+  .panel-button:hover,
+  .panel-button:focus,
+  .panel-button.clock-display:hover .clock,
+  .panel-button.clock-display:focus .clock {
+    box-shadow: inset 0 0 0 100px {{state_on_dark_hover}} !important;
+  }
+
+  .panel-button:active,
+  .panel-button:checked,
+  .panel-button.clock-display:active .clock,
+  .panel-button.clock-display:checked .clock {
+    box-shadow: inset 0 0 0 100px {{state_on_dark_active}} !important;
+  }
+}
+
+#panelBox #panel:overview .panel-button.screen-recording-indicator,
+#panelBox #panel:overview .panel-button.screen-sharing-indicator,
+#panelBox #panel:overview .panel-button.screen-recording-indicator .system-status-icon,
+#panelBox #panel:overview .panel-button.screen-sharing-indicator .system-status-icon {
+  color: {{text_indicator}} !important;
+}

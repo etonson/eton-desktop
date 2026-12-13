@@ -1,0 +1,230 @@
+/* ===== Overview App Grid Labels (總覽應用程式標籤深色微透膠囊底色) ===== */
+
+@expand bms-overview {
+  #overviewGroup .apps-scroll-view .overview-tile {
+    color: {{text_on_dark}} !important;
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel {
+    color: {{text_on_dark}} !important;
+    font-weight: 500;
+    background-color: {{glass_dark_label}} !important;
+    border: none !important;
+    border-radius: {{radius_tag}};
+    padding: 2px 6px;
+    text-shadow: {{text_shadow_label}};
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile:hover,
+  #overviewGroup .apps-scroll-view .overview-tile:focus,
+  #overviewGroup .apps-scroll-view .overview-tile:selected,
+  #overviewGroup .apps-scroll-view .overview-tile:highlighted {
+    background-color: {{glass_dark_tile_hover}} !important;
+    border: {{rim_light_subtle}} !important;
+    border-radius: {{radius_card}};
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile:active,
+  #overviewGroup .apps-scroll-view .overview-tile:drop {
+    background-color: {{glass_dark_tile_active}} !important;
+    border: {{rim_accent}} !important;
+    border-radius: {{radius_card}};
+  }
+}
+
+.blurred-overview #overviewGroup .apps-scroll-view .app-grid-running-dot {
+  background-color: {{accent_primary}} !important;
+}
+
+/* ===== Overview App Folders (總覽圓角資料夾卡片) ===== */
+
+@expand bms-overview {
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder,
+  > .overview-tile.app-folder {
+    color: {{text_on_dark}} !important;
+    background-color: {{glass_dark_folder}} !important;
+    border: {{rim_light_medium}} !important;
+    border-radius: {{radius_card}};
+    box-shadow: {{shadow_folder}};
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:hover,
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:focus,
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:selected,
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:highlighted {
+    background-color: {{glass_dark_folder_hover}} !important;
+    border: {{rim_light_medium_hover}} !important;
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:active,
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder:drop {
+    background-color: {{glass_dark_folder_active}} !important;
+    border: {{rim_accent}} !important;
+  }
+
+  #overviewGroup .apps-scroll-view .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel,
+  > .overview-tile.app-folder .overview-icon.overview-icon-with-label StLabel {
+    color: {{text_on_dark}} !important;
+    font-weight: 500;
+    background-color: transparent !important;
+    border: none !important;
+    padding: 2px 4px;
+    text-shadow: {{text_shadow_folder_label}};
+  }
+}
+
+/* ===== App Folder Dialog (資料夾展開毛玻璃彈窗) ===== */
+
+@expand bms-folder-dialog {
+  & {
+    color: {{text_on_dark}} !important;
+    background-color: {{glass_dark_elevated}} !important;
+    border: {{rim_light_medium}} !important;
+    box-shadow: {{shadow_dialog}};
+  }
+}
+
+.blurred-overview .app-folder-dialog .folder-name-container .folder-name-entry,
+.blurred-overview .app-folder-dialog .folder-name-container .folder-name-label,
+.blurred-overview .app-folder-dialog .folder-name-entry,
+.blurred-overview .app-folder-dialog .folder-name-entry StLabel,
+.blurred-overview .app-folder-dialog .folder-name-entry StEntry {
+  color: {{text_on_dark}} !important;
+}
+
+.blurred-overview .app-folder-dialog .overview-tile,
+.blurred-overview .app-folder-dialog .overview-tile .overview-icon.overview-icon-with-label StLabel,
+.blurred-overview #overviewGroup .app-folder-dialog .apps-scroll-view .overview-tile .overview-icon.overview-icon-with-label StLabel {
+  color: {{text_on_dark_strong}} !important;
+  font-weight: 600;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0;
+  text-shadow: {{text_shadow_dialog_label}};
+}
+
+.blurred-overview .app-folder-dialog .overview-tile:hover,
+.blurred-overview .app-folder-dialog .overview-tile:focus {
+  background-color: {{state_on_dark_hover}} !important;
+}
+
+.blurred-overview .app-folder-dialog .overview-tile:active {
+  background-color: {{state_on_dark_active}} !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button,
+.blurred-overview .app-folder-dialog .icon-button,
+.blurred-overview .app-folder-dialog .page-navigation-arrow {
+  color: {{text_on_dark}} !important;
+  background-color: {{state_on_dark_subtle}} !important;
+  border: {{rim_light_subtle}} !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button StIcon,
+.blurred-overview .app-folder-dialog .icon-button StIcon,
+.blurred-overview .app-folder-dialog .page-navigation-arrow StIcon,
+.blurred-overview .app-folder-dialog .page-navigation-arrow > StIcon {
+  color: {{text_on_dark}} !important;
+}
+
+.blurred-overview .app-folder-dialog .edit-folder-button:hover,
+.blurred-overview .app-folder-dialog .icon-button:hover,
+.blurred-overview .app-folder-dialog .page-navigation-arrow:hover {
+  background-color: {{state_on_dark_active}} !important;
+}
+
+.blurred-overview .app-folder-dialog .page-indicator-icon {
+  background-color: {{indicator_inactive}} !important;
+}
+
+.blurred-overview .app-folder-dialog .page-indicator.active .page-indicator-icon,
+.blurred-overview .app-folder-dialog .page-indicator:checked .page-indicator-icon {
+  background-color: {{accent_primary}} !important;
+}
+
+/* ===== Overview Search Entry & Results (膠囊狀搜尋欄與深色玻璃搜尋結果面板) ===== */
+
+@expand bms-overview {
+  #overviewGroup .search-entry {
+    color: {{text_on_dark_strong}} !important;
+    background-color: {{glass_dark_search}} !important;
+    border: {{rim_light_strong}} !important;
+    border-radius: {{radius_pill}};
+    box-shadow: {{shadow_search}};
+  }
+
+  #overviewGroup .search-entry:hover {
+    background-color: {{glass_dark_search_hover}} !important;
+    border: {{rim_light_strong_hover}} !important;
+  }
+
+  #overviewGroup .search-entry:focus {
+    color: {{text_on_dark_strong}} !important;
+    background-color: {{glass_dark_search_focus}} !important;
+    border: {{rim_accent_strong}} !important;
+  }
+
+  #overviewGroup .search-entry .search-entry-icon,
+  #overviewGroup .search-entry StLabel.hint-text {
+    color: {{text_on_dark_hint}} !important;
+  }
+
+  #overviewGroup .search-section-content {
+    background-color: {{glass_dark_elevated}} !important;
+    border: {{rim_light_medium}} !important;
+    color: {{text_on_dark_strong}} !important;
+  }
+
+  #overviewGroup .search-section-content StLabel,
+  #overviewGroup .list-search-result,
+  #overviewGroup .list-search-result StLabel,
+  #overviewGroup .list-search-result-title,
+  #overviewGroup .search-provider-icon,
+  #overviewGroup .search-provider-icon StLabel,
+  #overviewGroup .list-search-provider-details,
+  #overviewGroup .search-section .overview-tile,
+  #overviewGroup .search-section .overview-tile StLabel,
+  #overviewGroup .search-section .grid-search-result,
+  #overviewGroup .search-section .grid-search-result StLabel,
+  #overviewGroup .search-statusbox,
+  #overviewGroup .search-statusbox StIcon,
+  #overviewGroup .search-statustext {
+    color: {{text_on_dark_strong}} !important;
+  }
+
+  #overviewGroup .list-search-result .list-search-result-description {
+    color: {{text_on_dark_muted}} !important;
+  }
+
+  #overviewGroup .search-section .overview-tile:hover,
+  #overviewGroup .search-section .overview-tile:focus,
+  #overviewGroup .search-section .overview-tile:selected,
+  #overviewGroup .search-section .grid-search-result:hover,
+  #overviewGroup .search-section .grid-search-result:focus,
+  #overviewGroup .search-section .grid-search-result:selected,
+  #overviewGroup .list-search-result:hover,
+  #overviewGroup .list-search-result:focus,
+  #overviewGroup .list-search-result:selected,
+  #overviewGroup .search-provider-icon:hover,
+  #overviewGroup .search-provider-icon:focus {
+    background-color: {{state_on_dark_hover}} !important;
+  }
+
+  /* ===== Overview Page Navigation Arrow (< / >) ===== */
+
+  #overviewGroup .page-navigation-arrow {
+    background-color: {{glass_dark_search}} !important;
+    border: {{rim_light_strong}} !important;
+    color: {{text_on_dark_strong}} !important;
+  }
+
+  #overviewGroup .page-navigation-arrow > StIcon {
+    color: {{text_on_dark_strong}} !important;
+  }
+
+  #overviewGroup .page-navigation-arrow:hover,
+  #overviewGroup .page-navigation-arrow:focus {
+    background-color: {{glass_dark_nav_hover}} !important;
+    border: {{rim_light_strong_hover}} !important;
+  }
+}

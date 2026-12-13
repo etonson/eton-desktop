@@ -1,0 +1,43 @@
+/* ===== Dock (Ubuntu Dock / Dash to Dock 淺色晨霧與深色松綠毛玻璃) ===== */
+
+@expand dock-light {
+  .dash-background,
+  > .dash-background.light-dash {
+    background: {{glass_light_base}} !important;
+    background-color: {{glass_light_base}} !important;
+    border: {{rim_white_medium}} !important;
+  }
+
+  .app-grid-running-dot,
+  .app-well-app-running-dot,
+  .running-dot {
+    background-color: {{dock_running_dot_light}} !important;
+    color: {{dock_running_dot_light}} !important;
+  }
+
+  .show-apps-icon,
+  .show-apps .overview-icon {
+    color: {{text_on_light}} !important;
+  }
+}
+
+.multimonitor-dock.light-dash .dash-background.light-dash {
+  background: {{glass_light_base}} !important;
+  background-color: {{glass_light_base}} !important;
+  border: {{rim_white_medium}} !important;
+}
+
+@expand dock-dark {
+  .dash-background,
+  > .dash-background.dark-dash {
+    background: {{glass_dark_dock}} !important;
+    background-color: {{glass_dark_dock}} !important;
+    border: {{rim_light_subtle}} !important;
+  }
+}
+
+.multimonitor-dock.dark-dash .dash-background.dark-dash {
+  background: {{glass_dark_dock}} !important;
+  background-color: {{glass_dark_dock}} !important;
+  border: {{rim_light_subtle}} !important;
+}

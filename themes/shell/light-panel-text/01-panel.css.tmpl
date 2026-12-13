@@ -1,0 +1,35 @@
+/*
+ * Neutral light top-bar text fix for Blur my Shell's automatic light glass panel.
+ * Dark mode (.dark-panel) and the overview are left untouched.
+ */
+
+#panel.light-panel .panel-button,
+#panel.light-panel .panel-button.clock-display,
+#panel.light-panel .system-status-icon {
+  color: {{text_on_light}} !important;
+}
+
+#panel.light-panel .panel-button#panelActivities .workspace-dot {
+  background-color: {{text_on_light}} !important;
+}
+
+#panel.light-panel .panel-button:focus,
+#panel.light-panel .panel-button:hover,
+#panel.light-panel .panel-button.clock-display:focus .clock,
+#panel.light-panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_light_hover}};
+}
+
+#panel.light-panel .panel-button:active,
+#panel.light-panel .panel-button:checked,
+#panel.light-panel .panel-button.clock-display:active .clock,
+#panel.light-panel .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_light_active}};
+}
+
+#panel.light-panel .panel-button.screen-recording-indicator,
+#panel.light-panel .panel-button.screen-sharing-indicator,
+#panel.light-panel .panel-button.screen-recording-indicator .system-status-icon,
+#panel.light-panel .panel-button.screen-sharing-indicator .system-status-icon {
+  color: {{text_indicator}} !important;
+}
