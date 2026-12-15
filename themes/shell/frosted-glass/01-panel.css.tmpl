@@ -1,7 +1,7 @@
 /* ===== Desktop Top Bar (淺色晨霧玻璃頂部列與內陰影互動回饋) ===== */
 
 #panelBox #panel.light-panel {
-  background-color: {{glass_light_base}} !important;
+  background-color: {{glass_light_panel}} !important;
   box-shadow: inset 0 -1px 0 0 {{rim_dark_line}} !important;
 }
 
@@ -38,14 +38,54 @@
   color: {{text_indicator}} !important;
 }
 
+/* ===== Desktop Top Bar (深色松霧玻璃頂部列與內陰影互動回饋) ===== */
+
+#panelBox #panel.dark-panel {
+  background-color: {{glass_dark_panel}} !important;
+  box-shadow: inset 0 -1px 0 0 {{rim_light_line}} !important;
+}
+
+#panelBox #panel.dark-panel .panel-button,
+#panelBox #panel.dark-panel .panel-button.clock-display,
+#panelBox #panel.dark-panel .panel-button .clock,
+#panelBox #panel.dark-panel .system-status-icon {
+  color: {{text_on_dark_strong}} !important;
+  text-shadow: {{text_shadow_panel}} !important;
+}
+
+#panelBox #panel.dark-panel .panel-button#panelActivities .workspace-dot {
+  background-color: {{text_on_dark_strong}} !important;
+}
+
+#panelBox #panel.dark-panel .panel-button:focus,
+#panelBox #panel.dark-panel .panel-button:hover,
+#panelBox #panel.dark-panel .panel-button.clock-display:focus .clock,
+#panelBox #panel.dark-panel .panel-button.clock-display:hover .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_dark_hover}} !important;
+}
+
+#panelBox #panel.dark-panel .panel-button:active,
+#panelBox #panel.dark-panel .panel-button:checked,
+#panelBox #panel.dark-panel .panel-button.clock-display:active .clock,
+#panelBox #panel.dark-panel .panel-button.clock-display:checked .clock {
+  box-shadow: inset 0 0 0 100px {{state_on_dark_active}} !important;
+}
+
+#panelBox #panel.dark-panel .panel-button.screen-recording-indicator,
+#panelBox #panel.dark-panel .panel-button.screen-sharing-indicator,
+#panelBox #panel.dark-panel .panel-button.screen-recording-indicator .system-status-icon,
+#panelBox #panel.dark-panel .panel-button.screen-sharing-indicator .system-status-icon {
+  color: {{text_indicator}} !important;
+}
+
 /* ===== Overview Top Bar (總覽模式煙燻松綠深色玻璃與高對比白字) ===== */
 
 #panelBox #panel:overview,
 #panelBox #panel.transparent-panel:overview,
 #panelBox #panel.light-panel:overview,
 #panelBox #panel.dark-panel:overview {
-  background: {{glass_dark_panel}} !important;
-  background-color: {{glass_dark_panel}} !important;
+  background: {{glass_dark_overview_panel}} !important;
+  background-color: {{glass_dark_overview_panel}} !important;
   box-shadow: inset 0 -1px 0 0 {{rim_light_line}} !important;
 }
 

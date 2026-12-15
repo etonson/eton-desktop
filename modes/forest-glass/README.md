@@ -21,10 +21,10 @@
 
 | 色彩名稱 | Token / 色碼與 RGBA | 視覺定位與應用元件 |
 |---|---|---|
-| **Deep pine glass（深松毛玻璃）** | `pine_900` `#121F18` / `rgba(18, 31, 24, 0.60–0.80)`（右鍵選單 `0.96`） | 總覽頂部列、搜尋框、搜尋結果、資料夾展開彈窗、深色快速設定與深色 Dock 背景 |
+| **Deep pine glass（深松毛玻璃）** | `pine_900` `#121F18` / `rgba(18, 31, 24, 0.60–0.88)`（右鍵選單 `0.96`） | 深色桌面頂部列（`0.88`）、深色日曆／通知彈窗（`0.88`）、總覽頂部列（`0.72`）、搜尋框、搜尋結果、資料夾展開彈窗、深色快速設定與深色 Dock 背景 |
 | **Deep pine capsule（深松膠囊底）** | `pine_950` `#0F1A14` / `rgba(15, 26, 20, 0.41)` | 總覽 App 網格標籤微透膠囊底色 |
 | **Moss olive folder（苔蘚橄欖資料夾）** | `moss_olive` `#56584A` / `rgba(86, 88, 74, 0.41)` | 總覽 App 資料夾卡片底色（懸停切換為 `pine_800` `0.64`、按下為 `pine_700` `0.72`） |
-| **Morning mist（晨霧半透明白）** | `mist_100` `#EEF4EF` / `rgba(238, 244, 239, 0.66–0.78)`（右鍵選單 `0.96`） | 桌面淺色頂部列、淺色快速設定選單、淺色 Dock 背景 |
+| **Morning mist（晨霧半透明白）** | `mist_100` `#EEF4EF` / `rgba(238, 244, 239, 0.66–0.88)`（右鍵選單 `0.96`） | 桌面淺色頂部列（`0.88`）、淺色日曆／通知彈窗（`0.88`）、淺色快速設定選單（`0.78`）、淺色 Dock（`0.66`）背景 |
 | **Mist white text（霧白文字）** | `ink_light` `#F3F7F2` / `white` `#FFFFFF` | 深色毛玻璃背景上的主要文字與圖示 |
 | **Deep pine ink（深松墨綠文字）** | `ink_dark` `#16241C` | 淺色晨霧背景上的文字與圖示，取代生硬純黑 |
 | **Frosted rim（毛玻璃高光邊框）** | `mist_200` `rgba(232, 244, 235, 0.16–0.36)` / `white` `0.48–0.52` | 模擬玻璃邊緣反光線條，增強卡片與按鈕立體感 |
@@ -39,11 +39,11 @@
 
 | 元件模組 | 樣板檔案 | 涵蓋元素與視覺設計 |
 |---|---|---|
-| **Desktop Top Bar（桌面頂部列）** | [01-panel.css.tmpl](../../themes/shell/frosted-glass/01-panel.css.tmpl) | `.light-panel` 淺色晨霧玻璃底色（`0.66`）、深松墨綠文字（`#16241C`）、底部微細暗線與內陰影 hover/active 回饋；保留螢幕錄影／分享指示器的白字高對比。 |
-| **Overview Top Bar（總覽頂部列）** | [01-panel.css.tmpl](../../themes/shell/frosted-glass/01-panel.css.tmpl) | 進入總覽時自動切換為煙燻松綠深色玻璃（`0.72`）、純白文字與柔和文字陰影，相容 Blur my Shell 的 `bms-panel-overview-light-theme` 狀態。 |
+| **Desktop Top Bar（桌面頂部列）** | [01-panel.css.tmpl](../../themes/shell/frosted-glass/01-panel.css.tmpl) | `.light-panel` 獨立淺色晨霧玻璃底色（`glass_light_panel` `0.88`）與深松墨綠文字（`#16241C`），以及 `.dark-panel` 獨立深色松霧玻璃底色（`glass_dark_panel` `0.88`）與白字；皆具底部微細分隔線與內陰影 hover/active 回饋，並保留螢幕錄影／分享指示器高對比。 |
+| **Overview Top Bar（總覽頂部列）** | [01-panel.css.tmpl](../../themes/shell/frosted-glass/01-panel.css.tmpl) | 進入總覽時自動切換為獨立煙燻松綠深色玻璃（`glass_dark_overview_panel` `0.72`）、純白文字與柔和文字陰影，相容 Blur my Shell 的 `bms-panel-overview-light-theme` 狀態。 |
 | **Overview App Grid & Folders（總覽應用網格與資料夾）** | [02-overview.css.tmpl](../../themes/shell/frosted-glass/02-overview.css.tmpl) | 跨 `light` / `dark` / `transparent` 三種概覽模式展開：App 標籤深松膠囊底色（`rgba(15, 26, 20, 0.41)`、`6px` 圓角）、`24px` 圓角懸停/選取卡片、苔蘚橄欖資料夾卡片、以及 `0.80` 高可讀性資料夾展開彈窗與蕨葉綠分頁指示點。 |
 | **Overview Search & Paging（搜尋框、結果與翻頁箭頭）** | [02-overview.css.tmpl](../../themes/shell/frosted-glass/02-overview.css.tmpl) | `999px` 膠囊狀搜尋欄（`0.70` 深松玻璃、聚焦時切換蕨葉綠外框）、`0.80` 深色玻璃搜尋結果面板與霧白輔助描述字，以及左右翻頁箭頭（`< / >`）毛玻璃按鈕。 |
-| **Quick Settings & Popups（快速設定與右鍵選單）** | [03-popups.css.tmpl](../../themes/shell/frosted-glass/03-popups.css.tmpl) | 支援深淺雙模式的 `24px` 圓角快速設定卡片（淺色 `0.78` 晨霧＋白高光邊框、深色 `0.68` 深松＋霧邊框），以及高不透明度（`0.96`）的 Dock App 右鍵選單確保選單文字清晰。 |
+| **Quick Settings, Date/Notifications & Popups（快速設定、日曆／通知與右鍵選單）** | [03-popups.css.tmpl](../../themes/shell/frosted-glass/03-popups.css.tmpl) | 支援深淺雙模式的 `24px` 圓角卡片：快速設定（淺色 `0.78`／深色 `0.68`）、獨立的頂部日曆／通知彈窗（`glass_light_datemenu` `0.88`／`glass_dark_datemenu` `0.88`，提升疊在視窗上方的可讀性），以及高不透明度（`0.96`）的 Dock App 右鍵選單。 |
 | **Dock（Ubuntu Dock / Dash to Dock）** | [04-dock.css.tmpl](../../themes/shell/frosted-glass/04-dock.css.tmpl) | 覆蓋單螢幕、總覽與多螢幕 Dock 容器：淺色晨霧玻璃（`0.66`＋石板青執行點）與深色松綠玻璃（`0.60`）。 |
 
 ---

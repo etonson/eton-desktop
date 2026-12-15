@@ -1,8 +1,17 @@
-/* ===== Quick Settings & Popups (深淺雙模式 24px 圓角快速設定卡片與 0.96 高不透明度 Dock 右鍵選單) ===== */
+/* ===== Quick Settings, Date/Notification Popover & Popups (深淺雙模式 24px 圓角快速設定／日曆通知彈窗與 0.96 高不透明度 Dock 右鍵選單) ===== */
 
 @expand bms-popup-light {
   .popup-menu-content.quick-settings {
     background: {{glass_light_elevated}} !important;
+    border: {{rim_white_strong}} !important;
+    border-radius: {{radius_card}};
+    box-shadow: {{shadow_glass_light}};
+    color: {{text_on_light}} !important;
+  }
+
+  .popup-menu-content.datemenu-popover {
+    background: {{glass_light_datemenu}} !important;
+    background-color: {{glass_light_datemenu}} !important;
     border: {{rim_white_strong}} !important;
     border-radius: {{radius_card}};
     box-shadow: {{shadow_glass_light}};
@@ -17,6 +26,15 @@
 @expand bms-popup-dark {
   .popup-menu-content.quick-settings {
     background: {{glass_dark_popup}} !important;
+    border: {{rim_light_subtle}} !important;
+    border-radius: {{radius_card}};
+    box-shadow: {{shadow_glass_dark}};
+    color: {{text_on_dark}} !important;
+  }
+
+  .popup-menu-content.datemenu-popover {
+    background: {{glass_dark_datemenu}} !important;
+    background-color: {{glass_dark_datemenu}} !important;
     border: {{rim_light_subtle}} !important;
     border-radius: {{radius_card}};
     box-shadow: {{shadow_glass_dark}};

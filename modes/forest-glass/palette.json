@@ -23,8 +23,9 @@
   "semantics": {
     "glass_light_base": "rgba(mist_100, 0.66)",
     "glass_light_elevated": "rgba(mist_100, 0.78)",
+    "glass_light_panel": "rgba(mist_100, 0.88)",
+    "glass_light_datemenu": "rgba(mist_100, 0.88)",
     "glass_light_solid": "rgba(mist_100, 0.96)",
-
     "glass_dark_label": "rgba(pine_950, 0.41)",
     "glass_dark_tile_hover": "rgba(pine_800, 0.44)",
     "glass_dark_tile_active": "rgba(pine_700, 0.60)",
@@ -37,10 +38,11 @@
     "glass_dark_search_hover": "rgba(pine_800, 0.78)",
     "glass_dark_search_focus": "rgba(pine_800, 0.84)",
     "glass_dark_nav_hover": "rgba(pine_800, 0.40)",
-    "glass_dark_panel": "rgba(pine_900, 0.72)",
-    "glass_dark_elevated": "rgba(pine_900, 0.80)",
+    "glass_dark_overview_panel": "rgba(pine_900, 0.72)",
+    "glass_dark_panel": "rgba(pine_900, 0.88)",
+    "glass_dark_datemenu": "rgba(pine_900, 0.88)",
+    "glass_dark_elevated": "rgba(pine_900, 0.40)",
     "glass_dark_solid": "rgba(pine_900, 0.96)",
-
     "rim_dark_line": "rgba(ink_dark, 0.12)",
     "rim_light_line": "rgba(mist_200, 0.18)",
     "rim_light_subtle": "1px solid rgba(mist_200, 0.16)",
@@ -52,24 +54,20 @@
     "rim_white_strong": "1px solid rgba(white, 0.52)",
     "rim_accent": "1px solid rgba(accent_fern, 0.50)",
     "rim_accent_strong": "1px solid rgba(accent_sage, 0.68)",
-
     "state_on_light_hover": "rgba(ink_dark, 0.10)",
     "state_on_light_active": "rgba(ink_dark, 0.18)",
     "state_on_dark_subtle": "rgba(mist_200, 0.12)",
     "state_on_dark_hover": "rgba(mist_200, 0.14)",
     "state_on_dark_active": "rgba(mist_200, 0.22)",
-
     "text_on_light": "ink_dark",
     "text_on_dark": "ink_light",
     "text_on_dark_strong": "white",
     "text_on_dark_hint": "rgba(mist_100, 0.90)",
     "text_on_dark_muted": "rgba(mist_200, 0.86)",
     "text_indicator": "white",
-
     "accent_primary": "accent_fern",
     "indicator_inactive": "rgba(mist_200, 0.45)",
     "dock_running_dot_light": "slate_teal",
-
     "shadow_folder": "0 4px 12px rgba(shadow_dark, 0.12)",
     "shadow_search": "0 4px 16px rgba(shadow_dark, 0.20)",
     "shadow_glass_light": "0 8px 24px rgba(shadow_dark, 0.16)",

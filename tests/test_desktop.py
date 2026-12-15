@@ -185,6 +185,18 @@ class ModeDiscoveryAndManifestTest(unittest.TestCase):
         self.assertIn("rgba(15, 26, 20, 0.41)", forest_css)
         self.assertIn("rgba(86, 88, 74, 0.41)", forest_css)
         self.assertIn("rgba(28, 46, 37, 0.40)", forest_css)
+        self.assertIn("#panelBox #panel.light-panel {\n  background-color: rgba(238, 244, 239, 0.88) !important;", forest_css)
+        self.assertIn("#panelBox #panel.dark-panel {\n  background-color: rgba(18, 31, 24, 0.88) !important;", forest_css)
+        self.assertIn(
+            ".bms-popup-background-light .popup-menu-content.datemenu-popover,\n"
+            ".bms-popup-surface-light .popup-menu-content.datemenu-popover",
+            forest_css,
+        )
+        self.assertIn(
+            ".bms-popup-background-dark .popup-menu-content.datemenu-popover,\n"
+            ".bms-popup-surface-dark .popup-menu-content.datemenu-popover",
+            forest_css,
+        )
         self.assertIn(
             ".blurred-overview.overview-components-dark #overviewGroup .search-section-content StLabel",
             forest_css,
